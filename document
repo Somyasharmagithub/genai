@@ -1,0 +1,103 @@
+{
+  "name": "Document",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Document title or name"
+    },
+    "file_url": {
+      "type": "string",
+      "description": "URL to the uploaded document file"
+    },
+    "file_type": {
+      "type": "string",
+      "enum": [
+        "pdf",
+        "docx",
+        "txt"
+      ],
+      "description": "Type of document file"
+    },
+    "summary": {
+      "type": "string",
+      "description": "Plain-language summary of the document"
+    },
+    "risk_clauses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "clause_text": {
+            "type": "string"
+          },
+          "risk_level": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "critical"
+            ]
+          },
+          "explanation": {
+            "type": "string"
+          },
+          "recommendation": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "Identified risky or complex clauses"
+    },
+    "key_points": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "point": {
+            "type": "string"
+          },
+          "category": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "Key points and terms from the document"
+    },
+    "document_type": {
+      "type": "string",
+      "enum": [
+        "contract",
+        "agreement",
+        "lease",
+        "terms_of_service",
+        "privacy_policy",
+        "employment",
+        "nda",
+        "other"
+      ],
+      "description": "Type of legal document"
+    },
+    "analysis_status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "analyzing",
+        "completed",
+        "error"
+      ],
+      "default": "pending",
+      "description": "Status of AI analysis"
+    },
+    "original_content": {
+      "type": "string",
+      "description": "Original document content for chat context"
+    }
+  },
+  "required": [
+    "title",
+    "file_url",
+    "file_type"
+  ]
+}
